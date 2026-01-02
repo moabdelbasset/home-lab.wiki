@@ -19,3 +19,5 @@ This guide explains how to create a DNS record using Cloudflare
    - **IPv4 address**
 8. Disable **Proxy Status** 
 9. Click **Save**
+
+![dns-record](https://github.com/user-attachments/assets/3de69221-7e3f-4a39-80d6-795325a599ce)
