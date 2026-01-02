@@ -11,3 +11,4 @@ This page explains how to create a DHCP lease so your device will recieve the sa
 6. Select your device
 7. Choose the ip address you want
 7. Click on Add rule
+![dhcp](https://github.com/user-attachments/assets/f60cdb52-ff67-4cb9-89b9-01b383c891a0)
