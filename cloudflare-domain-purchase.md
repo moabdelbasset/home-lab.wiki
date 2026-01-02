@@ -12,3 +12,5 @@ This guide explains how to purchase a domain uing Cloudflare
 7. Click **Purchase**
 8. Enter your payment information
 9. Complete the purchase
+
+![cloudflare](https://github.com/user-attachments/assets/7c5225b0-d5da-46f6-9af0-5dab8b38e7a5)
