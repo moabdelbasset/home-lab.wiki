@@ -8,4 +8,4 @@ This page explains how create a bookmark so you save a website so you can quickl
 4. Click and **drag that icon**
 5. Drop it into the **home-lab** folder on the bookmarks bar.
 
-![Drag site icon to home-lab folder](git/drag-bookmark.gif)
+![Drag site icon to home-lab folder](https://github.com/user-attachments/assets/28322af3-26f7-40ca-b3e3-680fb5458a80)
