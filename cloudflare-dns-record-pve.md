@@ -15,7 +15,7 @@ This guide explains how to create a DNS record using Cloudflare
 5. Click **Add record**.
 6. Choose the **record type** `A`
 7. Fill in the required fields:
-  - **Name** (hostname)
-  - **IPv4 address**
+   - **Name** (hostname)
+   - **IPv4 address**
 8. Disable **Proxy Status** 
 9. Click **Save**
