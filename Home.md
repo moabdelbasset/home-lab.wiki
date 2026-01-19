@@ -8,6 +8,9 @@ Add each record as checkbox on both sections
 - [ ] Create a user token with no privilege separation
 - [ ] Create template VM
 - [ ] Deploy VM from template
+- [ ] Install Windows VM
+- [ ] Create an Active directory
+- [ ] Create a certificate authority 
 
 ## automated
 - [ ] pve dns record
