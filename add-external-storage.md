@@ -13,7 +13,7 @@ use this if you primarily want to store virtual machine disks and need the abili
    - go to **node > disks > lvm-thin**.
    - click **create: thinpool**.
    - **disk:** select `/dev/sdb`.
-   - **name:** e.g., `fast-external`.
+   - **name:** e.g., `external`.
    - **add storage:** checked.
 3. **wait for completion:** - large drives (5tb) can take **5–15 minutes** to initialize over usb. the proxmox ui may seem "stuck," but the background task is creating metadata. do not refresh until the task log shows "ok".
 
