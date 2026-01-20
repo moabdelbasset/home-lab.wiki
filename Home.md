@@ -8,7 +8,10 @@ Add each record as checkbox on both sections
 - [ ] Create a user token with no privilege separation
 - [ ] Create template VM
 - [ ] Deploy VM from template
+- [ ] Create Windows VM
 - [ ] Install Windows VM
+- [ ] Install virtio drivers
+- [ ] Update Windows VM
 - [ ] Create an Active directory
 - [ ] Create a certificate authority 
 
