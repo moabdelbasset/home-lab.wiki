@@ -30,3 +30,21 @@
 
 - type `powershell`
 
+<img width="955" height="803" alt="image" src="https://github.com/user-attachments/assets/7307a9eb-f0c8-40be-860f-a9275fed8440" />
+
+---
+
+- select `Windows PowerShell`
+
+<img width="955" height="803" alt="image" src="https://github.com/user-attachments/assets/2ce88910-40aa-45c9-b6a1-33cc72bf7ae1" />
+
+---
+
+- Run the following command
+
+```
+Add-kdsRootkey -EffectiveTime ((get-date).AddHours(-10))
+```
+
+<img width="855" height="304" alt="image" src="https://github.com/user-attachments/assets/e732345e-7706-409c-8a19-5be6b1eb374c" />
+
