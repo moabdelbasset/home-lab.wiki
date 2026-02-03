@@ -1,4 +1,4 @@
-# Create DNS in Windows Server 2016
+# Create DNS Zone in Windows Server 2016
 
 ## Steps
 
