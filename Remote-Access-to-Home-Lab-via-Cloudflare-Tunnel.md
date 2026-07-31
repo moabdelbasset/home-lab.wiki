@@ -29,18 +29,16 @@ Consequences:
 
 ### Architecture
 
-```
-Phone / laptop (internet)
-        |
-        v
-Cloudflare edge  ──  Access policy evaluated here (default-deny)
-        |
-        |  existing outbound tunnel (QUIC)
-        v
-cloudflared  (LAN)
-        |
-        v
-https://192.168.178.41:8006   (Proxmox web UI)
+```mermaid
+flowchart TD
+    device["Phone / laptop<br/>(internet)"]
+    edge["Cloudflare edge<br/>(Access policy evaluated here — default deny)"]
+    tunnel["cloudflared<br/>(LAN)"]
+    proxmox["https://192.168.178.41:8006<br/>(Proxmox web UI)"]
+
+    device --> edge
+    edge --> tunnel
+    tunnel --> proxmox
 ```
 
 ### When to use something else
