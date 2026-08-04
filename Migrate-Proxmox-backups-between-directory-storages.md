@@ -94,3 +94,43 @@ The script:
 - Copies archive files, notes, logs, and other backup metadata with `rsync`.
 - Supports interrupted-transfer recovery.
 - Checksum-verifies every source file after copying.
+- Preserves backups that already exist only on `zfs_all`.
+- Never deletes the source backups.
+
+Copy the script to the Proxmox host from the workstation:
+
+```bash
+scp migrate-proxmox-backups.sh root@192.168.178.41:/root/
+```
+
+Preview the operation without changing files:
+
+```bash
+/root/migrate-proxmox-backups.sh --dry-run
+```
+
+Start the migration:
+
+```bash
+/root/migrate-proxmox-backups.sh
+```
+
+Review the source and destination displayed by the script, then type `MIGRATE`
+when prompted. Because the final verification reads every byte from both
+copies, it can take a significant amount of time.
+
+## Complete the migration
+
+After the script reports success:
+
+1. Open **pve > zfs_all > Backups** and confirm that all archives are listed.
+2. Restore at least one backup to prove that it is usable.
+3. Edit each job under **Datacenter > Backup** and select `zfs_all` as its
+   storage.
+4. Run one new backup and verify its completion.
+5. Keep `external1tb` unchanged until the restore test and new backup both
+   succeed.
+
+An NVMe inside the same server is convenient but is not an off-host backup.
+Keep another copy offline or on a separate system to protect against complete
+host loss, theft, or pool-wide failure.
