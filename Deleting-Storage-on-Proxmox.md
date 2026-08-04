@@ -22,6 +22,25 @@ Steps:
 
 <img width="444" height="167" alt="image" src="https://github.com/user-attachments/assets/28a6a108-01bf-4016-86cb-85e4fd02e4b9" />
 
+- Click on `pve`
+
+<img width="313" height="402" alt="image" src="https://github.com/user-attachments/assets/dccddc64-02bb-4148-afde-b55b83fff215" />
+
+- Click on `Disks`
+
+<img width="461" height="723" alt="image" src="https://github.com/user-attachments/assets/7b3daf6d-1ceb-4fc0-8582-1e5eb8869fe3" />
+
+- Select the disk you want to wipe out
+
+<img width="1006" height="393" alt="image" src="https://github.com/user-attachments/assets/b2ff7700-5324-4e5b-bda6-cb1bf8cd25a2" />
+
+- Click on `Wipe Disk`
+
+<img width="1006" height="393" alt="image" src="https://github.com/user-attachments/assets/e673f252-1115-4ecc-8cec-c04b4f7f3843" />
+
+- Click `Yes`
+
+<img width="471" height="296" alt="image" src="https://github.com/user-attachments/assets/ec46d7fc-1fb1-4bda-b0ab-5046370db7fb" />
 
 
 
