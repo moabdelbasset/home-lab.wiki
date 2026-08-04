@@ -22,6 +22,15 @@ Steps:
 
 <img width="444" height="167" alt="image" src="https://github.com/user-attachments/assets/28a6a108-01bf-4016-86cb-85e4fd02e4b9" />
 
+- Open an SSH Terminal for pve and run the following commands:
+
+```
+$ lvremove /dev/external4tb/external4tb
+Do you really want to remove active logical volume external4tb/external4tb? [y/n]: y
+  Logical volume "external4tb" successfully removed.
+$ vgremove external4tb
+```
+
 - Click on `pve`
 
 <img width="313" height="402" alt="image" src="https://github.com/user-attachments/assets/dccddc64-02bb-4148-afde-b55b83fff215" />
