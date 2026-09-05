@@ -4,7 +4,7 @@ The installation will be CentOS
 
 This document is the first step of installing Openshift cluster
 
-## 
+## Attribution
 
 This documentation was created based on the steps and guidance provided in the original document by Amedeos. I followed and adapted the documented steps to create this version for my own use.
 
