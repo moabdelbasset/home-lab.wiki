@@ -4,6 +4,12 @@ The installation will be CentOS
 
 This document is the first step of installing Openshift cluster
 
+## 
+
+This documentation was created based on the steps and guidance provided in the original document by Amedeos. I followed and adapted the documented steps to create this version for my own use.
+
+**Original Document link:** [Install an OpenShift lab on a single Hetzner server with the Assisted Installer](https://amedeos.github.io/openshift/2026/06/29/Install-OpenShift-Assisted-Installer-lab-on-Hetzner.html)
+
 ## Steps
 1- Login to robot.hetzner.com/server with your account
 
