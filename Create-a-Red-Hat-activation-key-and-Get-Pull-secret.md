@@ -1,4 +1,4 @@
-This page explains how to create a RedHat activation key.
+This page explains how to create a RedHat activation key and get pull secret.
 
 This is one of the steps of installing Openshift cluster.
 
@@ -35,5 +35,18 @@ This documentation was created based on the steps and guidance provided in the o
 7- You need to copy the organization ID from [here](https://console.redhat.com/insights/connector/activation-keys)
 
 <img width="1182" height="557" alt="image" src="https://github.com/user-attachments/assets/f24036f2-c142-46a9-9b1d-d1fed0bcb53f" />
+
+8- From this [page](https://console.redhat.com/openshift/overview), click on `Create cluster`
+
+<img width="1051" height="396" alt="image" src="https://github.com/user-attachments/assets/8ad4dbd0-a0c1-4a26-9ee6-46bf88ed7c29" />
+
+9- Choose `local`
+
+<img width="2137" height="456" alt="image" src="https://github.com/user-attachments/assets/562659dd-5c38-4a42-9e1d-b51c2dd3bb79" />
+
+10- Click on `Copy pull secret`
+
+<img width="991" height="778" alt="image" src="https://github.com/user-attachments/assets/a6dbfe65-fc6d-48b6-85b7-8e4b05f002b1" />
+
 
 
