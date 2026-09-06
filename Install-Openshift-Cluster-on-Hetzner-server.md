@@ -489,4 +489,15 @@ $ cp /root/images/discovery_image_ocp-lab.iso /var/lib/libvirt/images/discovery-
 Later I would use Cloudflare DNS
 
 
+For the CLI access you can run the following command from your laptop (make sure that you have oc command installed)
+
+```bash
+$ export KUBECONFIG=/Users/mohamedayman/Downloads/kubeconfig-noingress
+$ oc get nodes
+NAME              STATUS   ROLES                         AGE     VERSION
+control-plane-0   Ready    control-plane,master,worker   6h19m   v1.35.6
+control-plane-1   Ready    control-plane,master,worker   6h36m   v1.35.6
+control-plane-2   Ready    control-plane,master,worker   6h36m   v1.35.6
+```
+
 
