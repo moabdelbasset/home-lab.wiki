@@ -58,15 +58,6 @@ Before proceeding, ensure you have:
 Press ENTER to continue or Ctrl+C to abort:
 ```
 
-You need to do the following in another terminal on the server
-
-```bash
-$ cp /root/images/discovery_image_ocp-lab.iso /var/lib/libvirt/images/discovery-image.iso
-```
-
-21- The playbook boots the control-plane VMs from the ISO. A short while later, the three hosts register on the console and report Ready – click Next
-
-<img width="1365" height="832" alt="image" src="https://github.com/user-attachments/assets/bf446cd4-0f2d-4556-8ee8-c50abc2ae578" />
 
 22- On Storage, the discovered disks are shown – leave the defaults and click Next (ODF will use external Ceph, not these disks)
 
