@@ -38,25 +38,7 @@ $ cd ../images/
 $ wget -O discovery_image_ocp-lab.iso 'https://api.openshift.com/api/assisted-images/bytoken/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3ODg3MDM5MjQsInN1YiI6IjdlZWE4OWVjLTI5ZWEtNGI1Zi1iMDJhLTFmZTU3NDhmMTc3ZiJ9.eJ0Kvrj-qIyTf-S3qjxWs3zZW8pICwsff0KOU80mwyc/4.22/x86_64/full.iso'
 ```
 
-20- Start deploying the lab
 
-```bash
-$ cd /root/ocp-assisted-in-the-jars/
-$ make deploy
-```
-
-**NOTE** the following message appeared
-
-```
-TASK [Confirm cluster creation on console.redhat.com] ***********************************************************************************************************************************************************************************************
-[Confirm cluster creation on console.redhat.com]
-Before proceeding, ensure you have:
-  1. Created the cluster on console.redhat.com (Assisted Installer)
-  2. Added the SSH public key (/root/ocp-assisted-in-the-jars/playbooks/../files/.ssh/id_rsa.pub) to the cluster configuration
-  3. Generated the discovery ISO
-  4. Copied the ISO to /var/lib/libvirt/images/discovery-image.iso
-Press ENTER to continue or Ctrl+C to abort:
-```
 
 
 22- On Storage, the discovered disks are shown – leave the defaults and click Next (ODF will use external Ceph, not these disks)
