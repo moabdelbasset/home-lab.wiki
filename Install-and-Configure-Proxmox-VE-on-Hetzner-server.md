@@ -1,106 +1,302 @@
-This page explains how to install and configure Proxmox VE on Hetzner server
+# Install and Configure Proxmox VE on a Hetzner Server
 
-## Reference Document
+This page records my installation of Debian 13 Trixie using Hetzner installimage, followed by installation of the Proxmox VE kernel.
 
-I followed the steps in the official Hetzner documentation: https://community.hetzner.com/tutorials/install-and-configure-proxmox_ve?title=Proxmox_VE/en
+> **Work in progress:** Debian is installed and the Proxmox kernel packages have been installed. The package upgrade reported a GRUB error that still needs investigation. Booting the new kernel and installing the full Proxmox VE management stack have not yet been confirmed.
 
-## Prerequisites 
-- Dedicated server on Hetzner https://www.hetzner.com/sb/
+## References
 
-## Steps
-- Login to robot.hetzner.com/server
+- [Hetzner: Install and Configure Proxmox VE](https://community.hetzner.com/tutorials/install-and-configure-proxmox_ve/)
+- [Proxmox: Install Proxmox VE on Debian 13 Trixie](https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_13_Trixie)
 
-<img width="1909" height="737" alt="image" src="https://github.com/user-attachments/assets/ee2fbf3e-12ee-48e8-9bf0-a4325fa748fb" />
+## Prerequisites
 
-- In the server page click on your running server
+- A [Hetzner dedicated server](https://www.hetzner.com/sb/).
+- Access to [Hetzner Robot](https://robot.hetzner.com/server).
+- Two NVMe disks for the RAID1 configuration below.
+- An SSH client.
 
-<img width="1909" height="737" alt="image" src="https://github.com/user-attachments/assets/2a998f52-c5a4-4e3b-9cf8-72dbe3b234c9" />
+> Installing this disk layout erases both selected disks. The IP address and hostname shown below belong to this installation; substitute your own when following it.
 
-- Click on `Rescue`, Choose OS `Linux`, then click on `Activate Rescue System`
+## 1. Activate Rescue
 
-<img width="1637" height="852" alt="image" src="https://github.com/user-attachments/assets/d673bf77-66b5-44ca-970b-f20ee92db1d8" />
+Log in to Hetzner Robot and open the server list.
 
-- Wait for the server to boot and access the server in rescue mode using the root password provided
+![Hetzner Robot server list](https://github.com/user-attachments/assets/ee2fbf3e-12ee-48e8-9bf0-a4325fa748fb)
 
-<img width="926" height="357" alt="image" src="https://github.com/user-attachments/assets/0cdf02e5-acd8-494c-accb-37ce6a535e45" />
+Select the server.
 
-- On your laptop run the command:
+![Select the server](https://github.com/user-attachments/assets/2a998f52-c5a4-4e3b-9cf8-72dbe3b234c9)
 
+Open **Rescue**, choose **Linux**, and click **Activate Rescue System**. Save the displayed root password privately.
+
+![Activate Linux Rescue](https://github.com/user-attachments/assets/d673bf77-66b5-44ca-970b-f20ee92db1d8)
+
+Activation schedules Rescue for the next boot; it does not restart the server. Reboot the server, using Robot's Reset option if necessary, then connect using the Rescue password:
+
+```bash
+ssh root@162.55.94.253
 ```
-$ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5901:127.0.0.1:5900 root@162.55.94.253
+
+![Rescue login information](https://github.com/user-attachments/assets/0cdf02e5-acd8-494c-accb-37ce6a535e45)
+
+## 2. Install Debian 13 Trixie
+
+In the Rescue SSH session, run:
+
+```bash
+installimage
 ```
 
-- In a different terminal SSH to the server and then run the command
+Choose **Debian**.
 
+![Choose Debian](https://github.com/user-attachments/assets/5d376883-426d-4afe-9432-df02dd787afb)
+
+Choose **Debian-1305-trixie**, the image available during this installation.
+
+![Choose the Trixie image](https://github.com/user-attachments/assets/17afb4de-f38e-4694-a1ce-ae8f5c181b1d)
+
+Press Enter to continue.
+
+![Continue to configuration](https://github.com/user-attachments/assets/c839f34f-7047-4b3a-97f8-ad51164a132f)
+
+Configure the disks, RAID, hostname, and partitions as recorded in my installation notes:
+
+```text
+DRIVE1 /dev/nvme0n1
+DRIVE2 /dev/nvme1n1
+
+SWRAID 1
+SWRAIDLEVEL 1
+
+HOSTNAME pve-hetzner.aymantech.net
+
+BOOTLOADER grub
+
+PART /boot ext4 2G
+PART swap swap 8G
+PART / ext4 all
 ```
-root@rescue ~ # ISO=$(wget -qO- https://enterprise.proxmox.com/iso/ | grep -oE 'proxmox-ve_[0-9.-]+\.iso' | sort -V | tail -n1) && wget "https://enterprise.proxmox.com/iso/$ISO"
---2026-09-22 13:08:51--  https://enterprise.proxmox.com/iso/proxmox-ve_9.2-1.iso
-Resolving enterprise.proxmox.com (enterprise.proxmox.com)... 2a0b:7140:5:100::167, 185.219.221.167
-Connecting to enterprise.proxmox.com (enterprise.proxmox.com)|2a0b:7140:5:100::167|:443... connected.
+
+Keep the selected Debian `IMAGE` path. Replace the existing partition entries rather than adding a second layout. This uses Linux software RAID1 and ext4, not ZFS. The full saved installimage configuration and actual partition sizes have not been included in the command transcript.
+
+Press **F2** and save.
+
+![Save configuration](https://github.com/user-attachments/assets/f6c03fd1-a777-4664-a9c4-615a3c6ca47a)
+
+Press **F10**, then confirm installation and the disk-erasure prompts.
+
+![Confirm installation](https://github.com/user-attachments/assets/d66059e9-cbda-4208-ac4b-99cb49a57572)
+
+After installation completes, run:
+
+```bash
+reboot
+```
+
+![Debian installation completed](https://github.com/user-attachments/assets/60838cdf-983e-4ea8-bd04-d70b3f24b902)
+
+Reconnect over SSH to the installed Debian system. All subsequent commands run as root on Debian, not inside Rescue.
+
+## 3. Verify Debian and the root filesystem
+
+```bash
+cat /etc/os-release
+```
+
+Output:
+
+```text
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.5
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+```
+
+```bash
+findmnt /
+```
+
+Output:
+
+```text
+TARGET SOURCE   FSTYPE OPTIONS
+/      /dev/md2 ext4   rw,relatime
+```
+
+The root filesystem is ext4 on the installed RAID device `/dev/md2`.
+
+## 4. Check hostname resolution
+
+I edited the hosts file:
+
+```bash
+vi /etc/hosts
+```
+
+The final file contents were not captured in the transcript. I verified name resolution with:
+
+```bash
+hostname --fqdn
+hostname --ip-address
+```
+
+Output:
+
+```text
+pve-hetzner.aymantech.net
+2a01:4f8:271:2786::2 162.55.94.253
+```
+
+## 5. Install repository prerequisites
+
+```bash
+apt update
+apt install wget ca-certificates
+```
+
+Relevant output (download listings omitted):
+
+```text
+69 packages can be upgraded. Run 'apt list --upgradable' to see them.
+wget is already the newest version (1.25.0-2).
+ca-certificates is already the newest version (20250419).
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 69
+```
+
+## 6. Add the Proxmox signing key and repository
+
+```bash
+wget https://enterprise.proxmox.com/debian/proxmox-archive-keyring-trixie.gpg \
+  -O /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+Relevant output:
+
+```text
 HTTP request sent, awaiting response... 200 OK
-Length: 1706178560 (1.6G) [application/octet-stream]
-Saving to: ‘proxmox-ve_9.2-1.iso’
-
-proxmox-ve_9.2-1.iso                                                100%[===================================================================================================================================================================>]   1.59G  61.9MB/s    in 31s
-
-2026-09-22 13:09:22 (52.7 MB/s) - ‘proxmox-ve_9.2-1.iso’ saved [1706178560/1706178560]
+Length: 2372 (2.3K) [application/octet-stream]
+Saving to: ‘/usr/share/keyrings/proxmox-archive-keyring.gpg’
 ```
 
-- Run the following command
+Create the no-subscription repository definition:
 
-```
-root@rescue ~ # MYMAC=$(ip --json a show up | jq -r 'del(.[] | select(.ifname == "lo")) | .[0].address') && qemu-system-x86_64 \
-  -enable-kvm \
-  -cpu host \
-  -m 16G \
-  -boot d \
-  -cdrom ./$ISO \
-  -drive file=/dev/nvme0n1,format=raw,if=virtio \
-  -drive file=/dev/nvme1n1,format=raw,if=virtio \
-  -nic none \
-  -netdev user,id=n0 \
-  -device virtio-net-pci,netdev=n0,mac="$MYMAC" \
-  -bios /usr/share/OVMF/OVMF_CODE.fd \
-  -vnc 127.0.0.1:0
+```bash
+cat > /etc/apt/sources.list.d/proxmox.sources <<'EOF'
+Types: deb
+URIs: http://download.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+EOF
 ```
 
-- Using a VNC client connect to localhost and port 5901and you should be able to see the proxmox ve installer
+This command completed without printed output.
 
-<img width="1024" height="761" alt="image" src="https://github.com/user-attachments/assets/442cb350-0d23-4186-9d61-e03b83a8839a" />
+## 7. Update packages
 
-- Choose `Install Proxmox ve (Graphical)`
+```bash
+apt update
+apt full-upgrade
+```
 
-<img width="1029" height="761" alt="image" src="https://github.com/user-attachments/assets/7c22b2aa-0d75-402d-98d8-8f829b29440f" />
+Relevant output:
 
-- Click on `I agree`
+```text
+83 packages can be upgraded. Run 'apt list --upgradable' to see them.
+```
 
-<img width="1281" height="796" alt="image" src="https://github.com/user-attachments/assets/caf57a22-b063-4fe0-9183-4b4425c6b3a3" />
+```text
+Summary:
+  Upgrading: 83, Installing: 1, Removing: 0, Not Upgrading: 0
+  Download size: 168 MB
+  Space needed: 112 MB / 949 GB available
+  └─ in /boot:  75.8 MB / 897 MB available
 
-- Choose the target harddisk `/dev/vda`, then click Next
+Continue? [Y/n] Y
+```
 
-<img width="1281" height="795" alt="image" src="https://github.com/user-attachments/assets/4621c03d-bacf-4ae7-9451-533bb0b51791" />
+### Bootloader warning encountered
 
-- Select the country and timezone and keyboard layout
+The upgrade continued, but configuring the EFI GRUB package produced this error:
 
-<img width="1281" height="802" alt="image" src="https://github.com/user-attachments/assets/90446b2a-765b-4e99-8765-65c5fbd4dc63" />
+```text
+Setting up grub-efi-amd64 (2.12-9+pmx2) ...
+Installing for x86_64-efi platform.
+grub-install: error: cannot find EFI directory.
+Failed: grub-install --target=x86_64-efi --force-extra-removable --no-nvram
+WARNING: Bootloader is not properly installed, system may not be bootable
+```
 
-- Set the password
+**This is unresolved.** A generated GRUB menu does not prove the bootloader was installed successfully. The current boot mode and EFI mount configuration must be checked before the next reboot. The warning alone does not establish the cause.
 
-<img width="1276" height="800" alt="image" src="https://github.com/user-attachments/assets/19584c8b-87dd-421f-abfd-c12f2a52f2a0" />
+## 8. Install the Proxmox kernel
 
-- Set the FQDN 
+```bash
+apt install proxmox-default-kernel
+```
 
-<img width="1282" height="798" alt="image" src="https://github.com/user-attachments/assets/9153b8ed-46d7-496a-a64b-b5709ee49974" />
+Relevant output:
 
-- Click `Install`
+```text
+Installing:
+  proxmox-default-kernel
 
-<img width="1285" height="800" alt="image" src="https://github.com/user-attachments/assets/0f9b3acc-76a6-41f9-846c-37171a4e2530" />
+Installing dependencies:
+  proxmox-kernel-7.0  proxmox-kernel-7.0.14-19-pve-signed  pve-firmware
 
-- Once the install finishes, the server will reboot and proxmox should be accessible
+Suggested packages:
+  linux-image
 
-<img width="1275" height="796" alt="image" src="https://github.com/user-attachments/assets/55e384b9-0daa-448d-a864-e7bb83e47457" />
+REMOVING:
+  firmware-bnx2x
 
+Summary:
+  Upgrading: 0, Installing: 4, Removing: 1, Not Upgrading: 0
+  Download size: 362 MB
+  Space needed: 1,593 MB / 949 GB available
 
+Continue? [Y/n] Y
+```
 
+Output excerpts from kernel configuration:
 
+```text
+Setting up pve-firmware (3.18-6) ...
+Setting up proxmox-kernel-7.0.14-19-pve-signed (7.0.14-19) ...
+Examining /etc/kernel/postinst.d.
+run-parts: executing /etc/kernel/postinst.d/initramfs-tools 7.0.14-19-pve /boot/vmlinuz-7.0.14-19-pve
+update-initramfs: Generating /boot/initrd.img-7.0.14-19-pve
+run-parts: executing /etc/kernel/postinst.d/zz-update-grub 7.0.14-19-pve /boot/vmlinuz-7.0.14-19-pve
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-7.0.14-19-pve
+Found initrd image: /boot/initrd.img-7.0.14-19-pve
+```
+
+```text
+Setting up proxmox-kernel-7.0 (7.0.14-19) ...
+Setting up proxmox-default-kernel (2.1.0) ...
+```
+
+The kernel package and initramfs are installed. Booting `7.0.14-19-pve` has not yet been verified.
+
+## 9. Pending checks — not yet executed in this record
+
+Before rebooting, collect:
+
+```bash
+[ -d /sys/firmware/efi ] && echo UEFI || echo BIOS
+lsblk -f
+cat /etc/fstab
+findmnt /boot/efi
+```
+
+No output has been recorded for these checks. Resolve the bootloader warning based on these results before proceeding.
 
