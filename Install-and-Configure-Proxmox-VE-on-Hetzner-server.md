@@ -298,5 +298,42 @@ cat /etc/fstab
 findmnt /boot/efi
 ```
 
-No output has been recorded for these checks. Resolve the bootloader warning based on these results before proceeding.
+## 10. Rebooting the server and confirming kernel is installed
 
+```bash
+ssh root@162.55.94.253
+Check:
+uname -r
+```
+
+It must end in -pve before continuing.
+
+## 11. Install Proxmox VE
+
+```bash
+apt install proxmox-ve postfix open-iscsi chrony
+```
+
+If Postfix asks for its configuration type, choose Local only for now. If asked for the system mail name, use:
+
+```
+pve-hetzner.aymantech.net
+```
+
+Disable the subscription-only repository if installed
+
+```bash
+if [ -f /etc/apt/sources.list.d/pve-enterprise.sources ]; then
+  mv /etc/apt/sources.list.d/pve-enterprise.sources \
+     /etc/apt/sources.list.d/pve-enterprise.sources.disabled
+fi
+```
+
+## 12. Check the service and open the GUI
+
+```bash
+systemctl is-active pve-cluster pvedaemon pveproxy
+```
+All three should report active.
+
+Access the Proxmox GUI `https://162.55.94.253:8006/`
