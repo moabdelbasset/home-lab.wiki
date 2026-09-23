@@ -63,22 +63,10 @@ Press Enter to continue.
 Configure the disks, RAID, hostname, and partitions as recorded in my installation notes:
 
 ```text
-DRIVE1 /dev/nvme0n1
-DRIVE2 /dev/nvme1n1
-
-SWRAID 1
-SWRAIDLEVEL 1
-
-HOSTNAME pve-hetzner.aymantech.net
-
-BOOTLOADER grub
-
-PART /boot ext4 2G
-PART swap swap 8G
-PART / ext4 all
+TODO ZFS
 ```
 
-Keep the selected Debian `IMAGE` path. Replace the existing partition entries rather than adding a second layout. This uses Linux software RAID1 and ext4, not ZFS. The full saved installimage configuration and actual partition sizes have not been included in the command transcript.
+TODO ZFS
 
 Press **F2** and save.
 
