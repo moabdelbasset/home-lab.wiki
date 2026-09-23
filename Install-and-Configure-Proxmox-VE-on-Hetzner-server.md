@@ -111,14 +111,7 @@ BUG_REPORT_URL="https://bugs.debian.org/"
 findmnt /
 ```
 
-Output:
-
-```text
-TARGET SOURCE   FSTYPE OPTIONS
-/      /dev/md2 ext4   rw,relatime
-```
-
-The root filesystem is ext4 on the installed RAID device `/dev/md2`.
+TODO ZFS
 
 ## 4. Check hostname resolution
 
