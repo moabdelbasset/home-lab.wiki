@@ -63,10 +63,9 @@ Press Enter to continue.
 Configure the disks, RAID, hostname, and partitions as recorded in my installation notes:
 
 ```text
-TODO ZFS
+PART /boot zfs 2G
+PART / zfs all
 ```
-
-TODO ZFS
 
 Press **F2** and save.
 
