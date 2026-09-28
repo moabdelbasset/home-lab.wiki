@@ -17,4 +17,4 @@ Steps:
 
 <img width="424" height="444" alt="image" src="https://github.com/user-attachments/assets/e3636b5a-cbec-450e-8f51-234e7f605b32" />
 
-5- Add the description and scan QR code
+5- Add the description and scan QR code with any authenticator app on the phone
