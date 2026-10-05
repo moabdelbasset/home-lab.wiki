@@ -1,4 +1,4 @@
-This page include all the manual tasks I do with elapsed time taken 
+This page include all the time taken in manual tasks I did in Proxmox homelab
 
 | Phase | Manual task | Estimated elapsed time |
 |---|---|---:|
