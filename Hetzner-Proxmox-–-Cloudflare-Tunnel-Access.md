@@ -16,7 +16,6 @@ How the Hetzner dedicated Proxmox server exposes its VMs and management UI throu
 8. [Private network access with WARP](#private-network-access-with-warp)
 9. [Verification](#verification)
 10. [Operations](#operations)
-11. [Troubleshooting](#troubleshooting)
 
 ---
  
