@@ -17,8 +17,7 @@ How the Hetzner dedicated Proxmox server exposes its VMs and management UI throu
 9. [Verification](#verification)
 10. [Operations](#operations)
 11. [Troubleshooting](#troubleshooting)
-12. [Recovery / break-glass](#recovery--break-glass)
-13. [Next steps](#next-steps)
+
 ---
  
 ## Overview
