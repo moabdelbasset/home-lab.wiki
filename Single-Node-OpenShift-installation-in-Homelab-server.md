@@ -85,7 +85,7 @@ Default gateway: 192.168.178.1
 
 14- Choose the installation disk, then click next
 
-<img width="1205" height="531" alt="image" src="https://github.com/user-attachments/assets/6e43dc94-95eb-499f-9460-c5badb4e3d1c" />
+<img width="1198" height="788" alt="image" src="https://github.com/user-attachments/assets/76d9f6b9-067e-4917-9900-e4da63f42d88" />
 
 15- Review the configuration and then click next
 
