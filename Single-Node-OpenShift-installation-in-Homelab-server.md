@@ -57,9 +57,9 @@ Default gateway: 192.168.178.1
 
 <img width="693" height="738" alt="image" src="https://github.com/user-attachments/assets/8f26fe04-0aef-4a29-9798-123d652d9a95" />
 
-7- Choose the operators Openshift AI and Openshift Virtualization
+7- Choose the operators `Logical Volume Manager Storage` and `Openshift Virtualization`
 
-<img width="1128" height="815" alt="image" src="https://github.com/user-attachments/assets/30dfc761-4f94-4efd-9ec3-71ce6d9e8fc1" />
+<img width="1196" height="621" alt="image" src="https://github.com/user-attachments/assets/72720a38-a13f-4603-b66a-0c7f6b0c0a3f" />
 
 8- Click on `Add host`
 
