@@ -57,9 +57,9 @@ Default gateway: 192.168.178.1
 
 <img width="693" height="738" alt="image" src="https://github.com/user-attachments/assets/8f26fe04-0aef-4a29-9798-123d652d9a95" />
 
-7- Choose the operators `Logical Volume Manager Storage` and `Openshift Virtualization`
+7- Don't choose the operators for now will be installed later
 
-<img width="1196" height="621" alt="image" src="https://github.com/user-attachments/assets/72720a38-a13f-4603-b66a-0c7f6b0c0a3f" />
+<img width="1212" height="653" alt="image" src="https://github.com/user-attachments/assets/791ae0f4-f0f3-4c89-85a4-d5757b902857" />
 
 8- Click on `Add host`
 
@@ -122,4 +122,66 @@ api-int.ocp-homelab
 22- Access the cluster
 
 <img width="1893" height="1047" alt="image" src="https://github.com/user-attachments/assets/112c024f-98a7-4fde-b36a-178a54dc9249" />
+
+23- Go to `EcoSystem` -> `Software Catalog`
+
+<img width="1418" height="823" alt="image" src="https://github.com/user-attachments/assets/a5f88256-41c9-4f4e-9418-bc1422f6553a" />
+
+24- Search for `LVM Storage, provided by Red Hat`.
+
+<img width="519" height="445" alt="image" src="https://github.com/user-attachments/assets/d549aa06-6ed0-4aea-b939-c26d6b9ae10b" />
+
+25- Click `Install`
+
+<img width="850" height="876" alt="image" src="https://github.com/user-attachments/assets/c0e1d6d7-c002-4730-820b-516db2964ae3" />
+
+<img width="1124" height="870" alt="image" src="https://github.com/user-attachments/assets/b0e498e6-671b-44a9-bcaa-ad4b9192e6a8" />
+
+
+26- It will ask you to create an LVM Cluster
+
+<img width="1022" height="777" alt="image" src="https://github.com/user-attachments/assets/f54837a8-0ab6-434b-9e4d-e3982667371a" />
+
+27- Select the YAML View and add the following:
+
+```
+apiVersion: lvm.topolvm.io/v1alpha1
+kind: LVMCluster
+metadata:
+  name: homelab-lvm
+spec:
+  storage:
+    deviceClasses:
+      - name: vg1
+        default: true
+        fstype: xfs
+        deviceSelector:
+          paths:
+            - /dev/disk/by-id/nvme-Lexar_SSD_NM790_2TB_RCX118R003647P2202
+          forceWipeDevicesAndDestroyAllData: false
+        thinPoolConfig:
+          name: thin-pool
+          sizePercent: 90
+          overprovisionRatio: 1
+```
+
+28- Click `Create`
+
+<img width="1042" height="853" alt="image" src="https://github.com/user-attachments/assets/45c9f280-0e6d-49a9-b167-c7157db0e188" />
+
+29- Once the `lvms-vg1` exists, set it as the default for VM disks
+
+```
+$ oc get volumesnapshotclass
+NAME       DRIVER       DELETIONPOLICY   AGE
+lvms-vg1   topolvm.io   Delete           9m
+$ oc annotate storageclass lvms-vg1 \
+  storageclass.kubevirt.io/is-default-virt-class="true" \
+  --overwrite
+storageclass.storage.k8s.io/lvms-vg1 annotated
+$ oc annotate volumesnapshotclass lvms-vg1 \
+  snapshot.storage.kubernetes.io/is-default-class="true" \
+  --overwrite
+volumesnapshotclass.snapshot.storage.k8s.io/lvms-vg1 annotated
+```
 
