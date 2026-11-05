@@ -1,8 +1,8 @@
 
-# Radxa KVM — GEM10 Homelab Remote Management
+# Radxa iKVM — GEM10 Homelab Remote Management
 
 <p align="center">
-  <strong>Manage your GEM10 Homelab server directly from your laptop using Radxa KVM.</strong>
+  <strong>Manage your GEM10 Homelab server directly from your laptop using Radxa iKVM.</strong>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 ## Overview
 
-This guide demonstrates how to use **Radxa as a KVM (Keyboard, Video, Mouse) device** to remotely manage my **GEM10 Homelab server**.
+This guide demonstrates how to use **Radxa as a iKVM (Keyboard, Video, Mouse) device** to remotely manage my **GEM10 Homelab server**.
 
 Using Radxa KVM, I can access the server's display and interact with it using my laptop's keyboard and mouse.
 
