@@ -106,6 +106,18 @@ Log in using the username and password configured in the previous step.
 
 ---
 
+## Step 5 - Wifi 
+
+TODO with a screenshot
+
+---
+
+## Step 6 - Disconnect from laptop and connect to an independent power source
+
+TODO with screenshots
+
+---
+
 ## Access Your GEM10 Console
 
 After successful authentication, you should be able to access the **GEM10 server console**.
